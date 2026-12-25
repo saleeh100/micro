@@ -368,6 +368,120 @@
       margin-top: 2px;
     }
 
+    .greeting-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+
+    .user-greeting {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--cal-soft);
+      color: var(--cal-text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .streak-badge:hover {
+      border-color: var(--primary-color);
+      transform: translateY(-1px);
+    }
+
+    .profile-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mini-stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mini-stat-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary-color);
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .mini-stat-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    .mini-stat-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .mini-stat-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .profile-streak-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .profile-streak-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .profile-streak-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .profile-streak-box span {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -1606,6 +1720,10 @@
         grid-template-columns: 1fr;
       }
 
+      .profile-stats-strip {
+        grid-template-columns: 1fr;
+      }
+
       .card {
         padding: 16px;
       }
@@ -1625,11 +1743,26 @@
         </div>
         <div>
           <h1>متابع الماكروز اليومي</h1>
+          <div class="greeting-row">
+            <span class="user-greeting" id="userGreeting">أهلاً بك!</span>
+            <button type="button" class="streak-badge tabular" id="streakBadge" title="اضغط لعرض تفاصيل الستريك">
+              <span aria-hidden="true">🔥</span>
+              <span id="streakBadgeText">0 يوم</span>
+            </button>
+          </div>
           <div class="brand-subtitle" id="todayDate">جاري التحميل...</div>
         </div>
       </div>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-secondary" id="openProfileBtn" aria-label="الملف الشخصي">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          الملف الشخصي
+        </button>
+
         <button type="button" class="btn btn-theme" id="themeToggleBtn" aria-label="تبديل الثيم" title="تبديل الثيم">
           <span id="themeToggleIcon" aria-hidden="true"></span>
           <span id="themeToggleLabel">الثيم: داكن</span>
@@ -1799,6 +1932,36 @@
             <div class="dist-seg" id="distBarP" style="width: 0%; background: var(--protein);"></div>
             <div class="dist-seg" id="distBarC" style="width: 0%; background: var(--carbs);"></div>
             <div class="dist-seg" id="distBarF" style="width: 0%; background: var(--fat);"></div>
+          </div>
+        </div>
+
+        <!-- Sleep & Streak Strip -->
+        <div class="profile-stats-strip">
+          <div class="mini-stat-card">
+            <div class="mini-stat-main">
+              <div class="mini-stat-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </div>
+              <div>
+                <div class="mini-stat-label">معدل النوم اليومي</div>
+                <div class="mini-stat-value tabular" id="sleepAvgDisplay">غير محدد</div>
+                <div class="mini-stat-sub" id="sleepHint">اضغط تعديل لإضافة ساعات نومك</div>
+              </div>
+            </div>
+            <button type="button" class="link-btn" id="editSleepQuickBtn">تعديل</button>
+          </div>
+
+          <div class="mini-stat-card">
+            <div class="mini-stat-main">
+              <div class="mini-stat-icon" style="background: var(--cal-soft); color: var(--cal-text);" aria-hidden="true">🔥</div>
+              <div>
+                <div class="mini-stat-label">الستريك اليومي</div>
+                <div class="mini-stat-value tabular" id="currentStreakDisplay">0 يوم</div>
+                <div class="mini-stat-sub tabular" id="bestStreakDisplay">أعلى ستريك: 0 يوم</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2122,6 +2285,58 @@
     </div>
   </div>
 
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="profileModalTitle">الملف الشخصي والإعدادات</h3>
+        <button type="button" class="icon-close" id="closeProfileBtn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="profileForm" novalidate>
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="profileNameInput">اسمك</label>
+            <input type="text" id="profileNameInput" placeholder="مثال: أحمد" autocomplete="given-name" />
+          </div>
+
+          <div class="field field-full">
+            <label for="profileSleepInput">معدل النوم اليومي (بالساعات)</label>
+            <div class="input-wrap">
+              <input type="number" id="profileSleepInput" min="0" max="24" step="0.5" placeholder="مثال: 7.5" inputmode="decimal" />
+              <span class="input-unit">ساعة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-streak-summary" aria-label="إحصائيات الستريك">
+          <div class="profile-streak-box">
+            <strong class="tabular" id="modalCurrentStreak">0</strong>
+            <span>الستريك الحالي</span>
+          </div>
+          <div class="profile-streak-box">
+            <strong class="tabular" id="modalBestStreak">0</strong>
+            <span>أعلى ستريك</span>
+          </div>
+          <div class="profile-streak-box">
+            <strong class="tabular" id="modalLastActive" style="font-size: 0.82rem; padding-top: 3px;">—</strong>
+            <span>آخر نشاط</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelProfileBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ الملف الشخصي</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -2131,6 +2346,8 @@
 
       const STORAGE_KEY = "arabic_macros_mvp_v1";
       const THEME_STORAGE_KEY = "arabic_macros_theme_v1";
+      const PROFILE_STORAGE_KEY = "arabic_macros_profile_v1";
+      const STREAK_STORAGE_KEY = "arabic_macros_streak_v1";
       const THEMES = ["dark", "light", "green"];
       const THEME_META = {
         dark: {
@@ -2185,10 +2402,30 @@
       let scannerStopPromise = null;
       let scanLookupActive = false;
       let state = loadState();
+      let profile = loadProfile();
+      let streak = normalizeStreak(loadStreak());
 
       // DOM References
       const els = {
         todayDate: document.getElementById("todayDate"),
+        userGreeting: document.getElementById("userGreeting"),
+        streakBadge: document.getElementById("streakBadge"),
+        streakBadgeText: document.getElementById("streakBadgeText"),
+        openProfileBtn: document.getElementById("openProfileBtn"),
+        sleepAvgDisplay: document.getElementById("sleepAvgDisplay"),
+        sleepHint: document.getElementById("sleepHint"),
+        editSleepQuickBtn: document.getElementById("editSleepQuickBtn"),
+        currentStreakDisplay: document.getElementById("currentStreakDisplay"),
+        bestStreakDisplay: document.getElementById("bestStreakDisplay"),
+        profileModal: document.getElementById("profileModal"),
+        closeProfileBtn: document.getElementById("closeProfileBtn"),
+        cancelProfileBtn: document.getElementById("cancelProfileBtn"),
+        profileForm: document.getElementById("profileForm"),
+        profileNameInput: document.getElementById("profileNameInput"),
+        profileSleepInput: document.getElementById("profileSleepInput"),
+        modalCurrentStreak: document.getElementById("modalCurrentStreak"),
+        modalBestStreak: document.getElementById("modalBestStreak"),
+        modalLastActive: document.getElementById("modalLastActive"),
         themeToggleBtn: document.getElementById("themeToggleBtn"),
         themeToggleIcon: document.getElementById("themeToggleIcon"),
         themeToggleLabel: document.getElementById("themeToggleLabel"),
@@ -2343,6 +2580,151 @@
         }
       }
 
+      function getLocalDateKey(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function getYesterdayDateKey() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return getLocalDateKey(d);
+      }
+
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (!raw) return { name: "", sleepHours: null };
+          const parsed = JSON.parse(raw);
+          const name = typeof parsed?.name === "string" ? parsed.name.trim() : "";
+          const rawSleep = parsed?.sleepHours;
+          const sleepHours = rawSleep !== null && rawSleep !== undefined && rawSleep !== "" && Number.isFinite(Number(rawSleep))
+            ? Math.min(24, Math.max(0, Number(rawSleep)))
+            : null;
+          return { name, sleepHours };
+        } catch {
+          return { name: "", sleepHours: null };
+        }
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+        } catch {
+          // Ignore storage quota or private mode restrictions gracefully
+        }
+      }
+
+      function loadStreak() {
+        try {
+          const raw = localStorage.getItem(STREAK_STORAGE_KEY);
+          if (!raw) return { currentStreak: 0, bestStreak: 0, lastActiveDate: "" };
+          const parsed = JSON.parse(raw);
+          return {
+            currentStreak: Math.max(0, Math.floor(Number(parsed?.currentStreak) || 0)),
+            bestStreak: Math.max(0, Math.floor(Number(parsed?.bestStreak) || 0)),
+            lastActiveDate: typeof parsed?.lastActiveDate === "string" ? parsed.lastActiveDate : ""
+          };
+        } catch {
+          return { currentStreak: 0, bestStreak: 0, lastActiveDate: "" };
+        }
+      }
+
+      function saveStreak() {
+        try {
+          localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(streak));
+        } catch {
+          // Ignore storage quota or private mode restrictions gracefully
+        }
+      }
+
+      function normalizeStreak(data) {
+        const today = getLocalDateKey();
+        const yesterday = getYesterdayDateKey();
+        if (data.lastActiveDate && data.lastActiveDate !== today && data.lastActiveDate !== yesterday) {
+          data.currentStreak = 0;
+          try {
+            localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(data));
+          } catch {
+            // Ignore storage errors
+          }
+        }
+        return data;
+      }
+
+      function recordDailyActivity() {
+        const today = getLocalDateKey();
+        const yesterday = getYesterdayDateKey();
+
+        if (streak.lastActiveDate === today) {
+          return;
+        }
+        if (streak.lastActiveDate === yesterday) {
+          streak.currentStreak += 1;
+        } else {
+          streak.currentStreak = 1;
+        }
+        streak.lastActiveDate = today;
+        if (streak.currentStreak > streak.bestStreak) {
+          streak.bestStreak = streak.currentStreak;
+        }
+        saveStreak();
+        renderProfileAndStreak();
+      }
+
+      function formatDaysArabic(count) {
+        if (count === 1) return "يوم واحد";
+        if (count === 2) return "يومان";
+        if (count >= 3 && count <= 10) return `${count} أيام`;
+        return `${count} يوم`;
+      }
+
+      function renderProfileAndStreak() {
+        streak = normalizeStreak(streak);
+
+        if (profile.name) {
+          els.userGreeting.textContent = `أهلاً، ${profile.name}`;
+        } else {
+          els.userGreeting.textContent = "أهلاً بك!";
+        }
+
+        if (profile.sleepHours !== null) {
+          els.sleepAvgDisplay.textContent = `${fmt(profile.sleepHours, 1)} ساعة`;
+          if (profile.sleepHours >= 7 && profile.sleepHours <= 9) {
+            els.sleepHint.textContent = "معدل نوم ممتاز وصحي ✓";
+          } else if (profile.sleepHours < 7) {
+            els.sleepHint.textContent = "حاول زيادة نومك لـ 7-9 ساعات";
+          } else {
+            els.sleepHint.textContent = "معدل نوم مرتفع";
+          }
+        } else {
+          els.sleepAvgDisplay.textContent = "غير محدد";
+          els.sleepHint.textContent = "اضغط تعديل لإضافة ساعات نومك";
+        }
+
+        const label = formatDaysArabic(streak.currentStreak);
+        els.streakBadgeText.textContent = label;
+        els.currentStreakDisplay.textContent = label;
+        els.bestStreakDisplay.textContent = `أعلى ستريك: ${formatDaysArabic(streak.bestStreak)}`;
+        els.modalCurrentStreak.textContent = String(streak.currentStreak);
+        els.modalBestStreak.textContent = String(streak.bestStreak);
+        els.modalLastActive.textContent = streak.lastActiveDate || "—";
+      }
+
+      function openProfileModal() {
+        renderProfileAndStreak();
+        els.profileNameInput.value = profile.name;
+        els.profileSleepInput.value = profile.sleepHours !== null ? String(profile.sleepHours) : "";
+        els.profileModal.classList.add("open");
+        els.profileNameInput.focus();
+      }
+
+      function closeProfileModal() {
+        els.profileModal.classList.remove("open");
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -2418,6 +2800,7 @@
 
         state.entries.unshift(cleanEntry);
         saveState();
+        recordDailyActivity();
         renderAll();
         showToast(`تمت إضافة "${cleanEntry.name}"`);
       }
@@ -3254,11 +3637,39 @@
 
       els.clearScannedBtn.addEventListener("click", clearScannedProduct);
 
+      // Profile Modal Events
+      els.openProfileBtn.addEventListener("click", openProfileModal);
+      els.streakBadge.addEventListener("click", openProfileModal);
+      els.editSleepQuickBtn.addEventListener("click", openProfileModal);
+      els.closeProfileBtn.addEventListener("click", closeProfileModal);
+      els.cancelProfileBtn.addEventListener("click", closeProfileModal);
+
+      els.profileModal.addEventListener("click", (e) => {
+        if (e.target === els.profileModal) closeProfileModal();
+      });
+
+      els.profileForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        profile.name = els.profileNameInput.value.trim();
+        const sleepVal = els.profileSleepInput.value.trim();
+        if (sleepVal === "") {
+          profile.sleepHours = null;
+        } else {
+          const parsed = parseFloat(sleepVal);
+          profile.sleepHours = Number.isFinite(parsed) ? Math.min(24, Math.max(0, parsed)) : null;
+        }
+        saveProfile();
+        renderProfileAndStreak();
+        closeProfileModal();
+        showToast("تم حفظ الملف الشخصي");
+      });
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeGoalsModal();
           closeResetModal();
           closeScannerModal();
+          closeProfileModal();
         }
       });
 
@@ -3266,6 +3677,7 @@
       applyTheme(loadTheme(), false);
       els.calRing.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
       renderDate();
+      renderProfileAndStreak();
       renderPresets();
       updateFormCaloriesPreview();
       renderAll();
