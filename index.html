@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
   <script>
     (function () {
       try {
@@ -426,6 +427,249 @@
     .btn-theme:hover {
       background: var(--card-hover);
       border-color: var(--primary-color);
+    }
+
+    .btn-scan {
+      height: 36px;
+      padding: 0 13px;
+      font-size: 0.84rem;
+      background: var(--primary-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--primary-color);
+    }
+
+    .btn-scan:hover {
+      background: var(--card-hover);
+      border-color: var(--primary-color);
+    }
+
+    /* Scanned Product Banner */
+    .scanned-card {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--brand-border);
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .scanned-card.show {
+      display: flex;
+    }
+
+    .scanned-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scanned-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .scanned-code {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      direction: ltr;
+    }
+
+    .scanned-clear-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      background: var(--card);
+      flex-shrink: 0;
+    }
+
+    .scanned-clear-btn:hover {
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .scanned-per100 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .scanned-weight-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .scanned-weight-row label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .scanned-weight-input {
+      width: 118px;
+      flex-shrink: 0;
+    }
+
+    .scanned-weight-input input[type="number"] {
+      height: 38px;
+      font-size: 0.9rem;
+      background: var(--card);
+    }
+
+    .weight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .weight-pill {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .weight-pill:hover,
+    .weight-pill.active {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: var(--card-hover);
+    }
+
+    /* Barcode Scanner Modal */
+    .scanner-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #05070b;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .scanner-viewport.is-hidden {
+      display: none;
+    }
+
+    #barcodeReader {
+      width: 100%;
+    }
+
+    #barcodeReader video {
+      width: 100% !important;
+      height: auto !important;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    #barcodeReader img {
+      display: none !important;
+    }
+
+    .scanner-status {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .scanner-status.info {
+      background: var(--primary-soft);
+      border-color: var(--brand-border);
+      color: var(--text);
+    }
+
+    .scanner-status.loading {
+      background: var(--cal-soft);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .scanner-status.error {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--error-text);
+    }
+
+    .scanner-retry-wrap {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .scanner-retry-wrap.show {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .scanner-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 14px 0 10px;
+    }
+
+    .scanner-divider::before,
+    .scanner-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .manual-barcode-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .manual-barcode-row input[type="text"] {
+      flex: 1;
+      direction: ltr;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .manual-barcode-row .btn {
+      height: 44px;
+      padding: 0 18px;
     }
 
     .btn-secondary {
@@ -1580,7 +1824,7 @@
 
         <!-- Add Meal / Drink Form -->
         <section class="card" aria-label="نموذج إضافة وجبة أو مشروب">
-          <div class="card-header">
+          <div class="card-header" style="flex-wrap: wrap;">
             <h2 class="card-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--icon-add)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1588,6 +1832,43 @@
               </svg>
               إضافة وجبة أو مشروب
             </h2>
+            <button type="button" class="btn btn-scan" id="openScannerBtn" aria-label="مسح باركود المنتج بالكاميرا">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              مسح باركود
+            </button>
+          </div>
+
+          <!-- Scanned Product Preview -->
+          <div class="scanned-card" id="scannedCard" aria-live="polite">
+            <div class="scanned-head">
+              <div style="min-width: 0;">
+                <div class="scanned-title" id="scannedName">منتج ممسوح</div>
+                <span class="scanned-code tabular" id="scannedCode"></span>
+              </div>
+              <button type="button" class="scanned-clear-btn" id="clearScannedBtn" aria-label="إزالة بيانات المنتج الممسوح" title="إزالة">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+            <div class="scanned-per100 tabular" id="scannedPer100"></div>
+            <div class="scanned-weight-row">
+              <label for="scannedWeight">الوزن بالجرام:</label>
+              <div class="input-wrap scanned-weight-input">
+                <input type="number" id="scannedWeight" min="1" step="5" value="100" inputmode="decimal" />
+                <span class="input-unit">جم</span>
+              </div>
+              <div class="weight-pills" role="group" aria-label="أوزان سريعة">
+                <button type="button" class="weight-pill" data-weight="50">50 جم</button>
+                <button type="button" class="weight-pill active" data-weight="100">100 جم</button>
+                <button type="button" class="weight-pill" data-weight="150">150 جم</button>
+                <button type="button" class="weight-pill" data-weight="200">200 جم</button>
+              </div>
+            </div>
           </div>
 
           <form id="mealForm" novalidate>
@@ -1799,6 +2080,48 @@
     </div>
   </div>
 
+  <!-- Barcode Scanner Modal -->
+  <div class="modal-backdrop" id="scannerModal" role="dialog" aria-modal="true" aria-labelledby="scannerModalTitle">
+    <div class="modal" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="scannerModalTitle">مسح باركود المنتج</h3>
+        <button type="button" class="icon-close" id="closeScannerBtn" aria-label="إغلاق الكاميرا">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="scanner-status info" id="scannerStatus" role="status">
+        جاري تجهيز الكاميرا الخلفية...
+      </div>
+
+      <div class="scanner-viewport" id="scannerViewport">
+        <div id="barcodeReader"></div>
+      </div>
+
+      <div class="scanner-retry-wrap" id="scannerRetryWrap">
+        <button type="button" class="btn btn-secondary" id="retryCameraBtn" style="height: 38px; font-size: 0.85rem;">
+          إعادة تشغيل الكاميرا
+        </button>
+      </div>
+
+      <div class="scanner-divider">أو أدخل رقم الباركود يدوياً</div>
+
+      <form id="manualBarcodeForm" novalidate>
+        <div class="manual-barcode-row">
+          <input type="text" id="manualBarcodeInput" inputmode="numeric" autocomplete="off" placeholder="مثال: 6281007041234" aria-label="رقم الباركود" />
+          <button type="submit" class="btn btn-primary" id="manualBarcodeSubmitBtn">بحث</button>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelScannerBtn">إغلاق الكاميرا</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -1854,6 +2177,13 @@
       const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
       let manualCaloriesMode = false;
+      let scannedProduct = null;
+      let scannedNameTouched = false;
+      let html5QrCode = null;
+      let scannerRunning = false;
+      let scannerStarting = false;
+      let scannerStopPromise = null;
+      let scanLookupActive = false;
       let state = loadState();
 
       // DOM References
@@ -1939,6 +2269,25 @@
         closeResetBtn: document.getElementById("closeResetBtn"),
         cancelResetBtn: document.getElementById("cancelResetBtn"),
         confirmResetBtn: document.getElementById("confirmResetBtn"),
+
+        openScannerBtn: document.getElementById("openScannerBtn"),
+        scannerModal: document.getElementById("scannerModal"),
+        closeScannerBtn: document.getElementById("closeScannerBtn"),
+        cancelScannerBtn: document.getElementById("cancelScannerBtn"),
+        scannerViewport: document.getElementById("scannerViewport"),
+        scannerStatus: document.getElementById("scannerStatus"),
+        scannerRetryWrap: document.getElementById("scannerRetryWrap"),
+        retryCameraBtn: document.getElementById("retryCameraBtn"),
+        manualBarcodeForm: document.getElementById("manualBarcodeForm"),
+        manualBarcodeInput: document.getElementById("manualBarcodeInput"),
+        manualBarcodeSubmitBtn: document.getElementById("manualBarcodeSubmitBtn"),
+
+        scannedCard: document.getElementById("scannedCard"),
+        scannedName: document.getElementById("scannedName"),
+        scannedCode: document.getElementById("scannedCode"),
+        scannedPer100: document.getElementById("scannedPer100"),
+        scannedWeight: document.getElementById("scannedWeight"),
+        clearScannedBtn: document.getElementById("clearScannedBtn"),
 
         toastContainer: document.getElementById("toastContainer")
       };
@@ -2379,6 +2728,354 @@
         els.resetModal.classList.remove("open");
       }
 
+      // Barcode Scanner & Open Food Facts Lookup
+      function parseNutritionValue(val) {
+        if (val === null || val === undefined || val === "") return null;
+        const normalized = typeof val === "string" ? val.replace(",", ".").trim() : val;
+        const parsed = parseFloat(normalized);
+        return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+      }
+
+      function setScannerStatus(message, type = "info") {
+        els.scannerStatus.textContent = message;
+        els.scannerStatus.className = "scanner-status " + type;
+      }
+
+      function isCameraContextAllowed() {
+        const host = window.location.hostname;
+        const isLocalhost = host === "localhost" || host === "127.0.0.1" || host === "::1";
+        return Boolean(window.isSecureContext || isLocalhost);
+      }
+
+      async function stopScanner() {
+        if (scannerStopPromise) {
+          return scannerStopPromise;
+        }
+        if (!html5QrCode) {
+          scannerRunning = false;
+          return;
+        }
+
+        const instance = html5QrCode;
+        scannerStopPromise = (async () => {
+          try {
+            if (scannerRunning) {
+              await instance.stop();
+            }
+          } catch {
+            // Ignore stop errors if stream already ended
+          }
+          try {
+            instance.clear();
+          } catch {
+            // Ignore clear errors
+          }
+          scannerRunning = false;
+          html5QrCode = null;
+          scannerStopPromise = null;
+        })();
+
+        return scannerStopPromise;
+      }
+
+      async function startScanner() {
+        if (scannerStarting) return;
+        scannerStarting = true;
+        els.scannerRetryWrap.classList.remove("show");
+
+        try {
+          await stopScanner();
+
+          if (!isCameraContextAllowed()) {
+            els.scannerViewport.classList.add("is-hidden");
+            setScannerStatus(
+              "لفتح الكاميرا على الجوال، يجب فتح الصفحة عبر رابط آمن (HTTPS). يمكنك الآن إدخال رقم الباركود يدوياً بالأسفل.",
+              "error"
+            );
+            els.manualBarcodeInput.focus();
+            return;
+          }
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            els.scannerViewport.classList.add("is-hidden");
+            setScannerStatus(
+              "المتصفح الحالي لا يدعم الوصول إلى الكاميرا. استخدم خانة إدخال الباركود اليدوي بالأسفل.",
+              "error"
+            );
+            els.manualBarcodeInput.focus();
+            return;
+          }
+
+          if (typeof Html5Qrcode === "undefined") {
+            els.scannerViewport.classList.add("is-hidden");
+            setScannerStatus(
+              "تعذّر تحميل مكتبة قراءة الباركود (html5-qrcode). تحقق من اتصال الإنترنت أو أدخل رقم الباركود يدوياً بالأسفل.",
+              "error"
+            );
+            els.scannerRetryWrap.classList.add("show");
+            els.manualBarcodeInput.focus();
+            return;
+          }
+
+          els.scannerViewport.classList.remove("is-hidden");
+          setScannerStatus("جاري تشغيل الكاميرا الخلفية...", "loading");
+
+          const options = {};
+          if (typeof Html5QrcodeSupportedFormats !== "undefined") {
+            options.formatsToSupport = [
+              Html5QrcodeSupportedFormats.EAN_13,
+              Html5QrcodeSupportedFormats.EAN_8,
+              Html5QrcodeSupportedFormats.UPC_A,
+              Html5QrcodeSupportedFormats.UPC_E,
+              Html5QrcodeSupportedFormats.CODE_128
+            ];
+          }
+
+          html5QrCode = new Html5Qrcode("barcodeReader", options);
+
+          const scanConfig = {
+            fps: 10,
+            aspectRatio: 1.333,
+            qrbox: function (viewfinderWidth, viewfinderHeight) {
+              const width = Math.max(180, Math.min(280, Math.floor(viewfinderWidth * 0.82)));
+              const height = Math.max(100, Math.min(160, Math.floor(viewfinderHeight * 0.5)));
+              return { width, height };
+            }
+          };
+
+          const onDecode = (decodedText) => {
+            if (scanLookupActive) return;
+            lookupBarcode(decodedText);
+          };
+
+          try {
+            await html5QrCode.start({ facingMode: "environment" }, scanConfig, onDecode, () => {});
+          } catch (primaryErr) {
+            if (!els.scannerModal.classList.contains("open")) {
+              await stopScanner();
+              return;
+            }
+            const errName = String(primaryErr?.name || "");
+            const errMsg = String(primaryErr?.message || primaryErr || "").toLowerCase();
+            const isDenied = errName === "NotAllowedError" || errName === "PermissionDeniedError" || errMsg.includes("permission") || errMsg.includes("denied");
+            if (isDenied) {
+              throw primaryErr;
+            }
+            // Fallback to default available camera if rear camera constraint fails (e.g. desktop)
+            const cameras = await Html5Qrcode.getCameras();
+            if (!els.scannerModal.classList.contains("open")) {
+              await stopScanner();
+              return;
+            }
+            if (cameras && cameras.length > 0) {
+              await html5QrCode.start(cameras[cameras.length - 1].id, scanConfig, onDecode, () => {});
+            } else {
+              throw primaryErr;
+            }
+          }
+
+          scannerRunning = true;
+          if (!els.scannerModal.classList.contains("open")) {
+            await stopScanner();
+            return;
+          }
+          setScannerStatus("وجّه الكاميرا الخلفية نحو باركود المنتج للقراءة التلقائية.", "info");
+        } catch (err) {
+          await stopScanner();
+          els.scannerViewport.classList.add("is-hidden");
+          els.scannerRetryWrap.classList.add("show");
+
+          const errName = String(err?.name || "");
+          const errMsg = String(err?.message || err || "").toLowerCase();
+          if (errName === "NotAllowedError" || errName === "PermissionDeniedError" || errMsg.includes("permission") || errMsg.includes("denied")) {
+            setScannerStatus(
+              "لم يتم منح صلاحية الكاميرا. اسمح بالوصول للكاميرا من إعدادات المتصفح وأعد المحاولة، أو أدخل رقم الباركود يدوياً بالأسفل.",
+              "error"
+            );
+          } else if (errName === "NotFoundError" || errMsg.includes("no camera") || errMsg.includes("not found")) {
+            setScannerStatus(
+              "لم يتم العثور على كاميرا متاحة على هذا الجهاز. يمكنك إدخال رقم الباركود يدوياً بالأسفل.",
+              "error"
+            );
+          } else {
+            setScannerStatus(
+              "تعذّر فتح الكاميرا. تأكد من فتح الصفحة عبر HTTPS ومنح صلاحية الكاميرا، أو أدخل رقم الباركود يدوياً بالأسفل.",
+              "error"
+            );
+          }
+          els.manualBarcodeInput.focus();
+        } finally {
+          scannerStarting = false;
+        }
+      }
+
+      function openScannerModal() {
+        scanLookupActive = false;
+        els.manualBarcodeInput.value = "";
+        els.scannerModal.classList.add("open");
+        startScanner();
+      }
+
+      async function closeScannerModal() {
+        els.scannerModal.classList.remove("open");
+        els.scannerRetryWrap.classList.remove("show");
+        await stopScanner();
+      }
+
+      function applyScannedWeight(weightGrams) {
+        if (!scannedProduct) return;
+        const w = num(weightGrams) > 0 ? num(weightGrams) : 100;
+        const factor = w / 100;
+
+        const protein = Math.round(scannedProduct.protein100 * factor * 10) / 10;
+        const carbs = Math.round(scannedProduct.carbs100 * factor * 10) / 10;
+        const fat = Math.round(scannedProduct.fat100 * factor * 10) / 10;
+
+        if (!scannedNameTouched) {
+          els.itemName.value = `${scannedProduct.name} (${fmt(w, 0)} جم)`;
+        }
+        els.itemProtein.value = protein > 0 ? String(protein) : "0";
+        els.itemCarbs.value = carbs > 0 ? String(carbs) : "0";
+        els.itemFat.value = fat > 0 ? String(fat) : "0";
+
+        if (scannedProduct.calories100 !== null) {
+          const scaledCals = Math.round(scannedProduct.calories100 * factor);
+          setCalorieMode(true);
+          els.itemCalories.value = String(scaledCals);
+        } else {
+          setCalorieMode(false);
+        }
+
+        document.querySelectorAll(".weight-pill").forEach((pill) => {
+          pill.classList.toggle("active", Number(pill.dataset.weight) === w);
+        });
+
+        showFormError("");
+      }
+
+      function showScannedProduct(product) {
+        scannedProduct = product;
+        scannedNameTouched = false;
+        els.scannedName.textContent = product.name;
+        els.scannedCode.textContent = `باركود: ${product.barcode}`;
+
+        const displayCals100 = product.calories100 !== null
+          ? product.calories100
+          : calcCalories(product.protein100, product.carbs100, product.fat100);
+
+        els.scannedPer100.innerHTML = `
+          <span>لكل 100 جم:</span>
+          <span class="chip chip-cal">${fmt(displayCals100, 0)} سعرة</span>
+          <span class="chip chip-p">بروتين ${fmt(product.protein100)} جم</span>
+          <span class="chip chip-c">كارب ${fmt(product.carbs100)} جم</span>
+          <span class="chip chip-f">دهون ${fmt(product.fat100)} جم</span>
+        `;
+
+        els.scannedWeight.value = "100";
+        els.scannedCard.classList.add("show");
+        applyScannedWeight(100);
+      }
+
+      function clearScannedProduct() {
+        scannedProduct = null;
+        scannedNameTouched = false;
+        els.scannedCard.classList.remove("show");
+        els.scannedPer100.innerHTML = "";
+        els.scannedWeight.value = "100";
+      }
+
+      async function lookupBarcode(rawCode) {
+        const cleaned = String(rawCode || "").replace(/\s+/g, "").trim();
+        if (!cleaned || !/^[0-9A-Za-z-]{4,24}$/.test(cleaned)) {
+          setScannerStatus("فضلاً أدخل رقم باركود صحيح (4 أرقام على الأقل).", "error");
+          els.manualBarcodeInput.focus();
+          return;
+        }
+
+        scanLookupActive = true;
+        els.manualBarcodeSubmitBtn.disabled = true;
+        els.manualBarcodeInput.value = cleaned;
+
+        try {
+          await stopScanner();
+          els.scannerViewport.classList.add("is-hidden");
+          setScannerStatus(`تمت قراءة الباركود (${cleaned}) — جاري البحث عن المنتج...`, "loading");
+
+          const response = await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(cleaned)}.json`);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          if (!data || data.status !== 1 || !data.product) {
+            setScannerStatus(
+              `لم يتم العثور على منتج بالباركود (${cleaned}) في قاعدة البيانات. تأكد من الرقم أو أضف الوجبة يدوياً.`,
+              "error"
+            );
+            els.scannerRetryWrap.classList.add("show");
+            els.manualBarcodeInput.focus();
+            return;
+          }
+
+          const p = data.product;
+          const n = p.nutriments || {};
+
+          const productName = (
+            p.product_name_ar ||
+            p.product_name ||
+            p.generic_name_ar ||
+            p.generic_name ||
+            p.brands ||
+            `منتج (${cleaned})`
+          ).trim();
+
+          let calories100 = parseNutritionValue(n["energy-kcal_100g"]);
+          if (calories100 === null) {
+            calories100 = parseNutritionValue(n["energy-kcal"]);
+          }
+          if (calories100 === null) {
+            const kj = parseNutritionValue(n["energy-kj_100g"]) ?? (
+              String(n["energy_unit"] || "").toLowerCase() === "kj" ? parseNutritionValue(n["energy_100g"]) : null
+            );
+            if (kj !== null) {
+              calories100 = Math.round(kj / 4.184);
+            }
+          }
+
+          const protein100 = parseNutritionValue(n.proteins_100g) ?? parseNutritionValue(n.proteins) ?? 0;
+          const carbs100 = parseNutritionValue(n.carbohydrates_100g) ?? parseNutritionValue(n.carbohydrates) ?? 0;
+          const fat100 = parseNutritionValue(n.fat_100g) ?? parseNutritionValue(n.fat) ?? 0;
+
+          if (calories100 !== null) {
+            calories100 = Math.round(calories100);
+          }
+
+          showScannedProduct({
+            barcode: cleaned,
+            name: productName,
+            calories100,
+            protein100: Math.round(protein100 * 10) / 10,
+            carbs100: Math.round(carbs100 * 10) / 10,
+            fat100: Math.round(fat100 * 10) / 10
+          });
+
+          await closeScannerModal();
+          showToast(`تم العثور على "${productName}"`);
+          els.scannedCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          els.scannedWeight.focus();
+          els.scannedWeight.select();
+        } catch {
+          setScannerStatus(
+            "تعذّر الاتصال بقاعدة بيانات المنتجات (Open Food Facts). تحقق من الإنترنت وحاول مرة أخرى.",
+            "error"
+          );
+          els.scannerRetryWrap.classList.add("show");
+        } finally {
+          scanLookupActive = false;
+          els.manualBarcodeSubmitBtn.disabled = false;
+        }
+      }
+
       // Event Listeners
       [els.itemProtein, els.itemCarbs, els.itemFat].forEach((input) => {
         input.addEventListener("input", () => {
@@ -2388,7 +3085,12 @@
       });
 
       els.itemWater.addEventListener("input", () => showFormError(""));
-      els.itemName.addEventListener("input", () => showFormError(""));
+      els.itemName.addEventListener("input", () => {
+        if (scannedProduct) {
+          scannedNameTouched = true;
+        }
+        showFormError("");
+      });
 
       els.itemCalories.addEventListener("input", () => {
         if (!manualCaloriesMode) {
@@ -2435,6 +3137,7 @@
         });
 
         els.mealForm.reset();
+        clearScannedProduct();
         setCalorieMode(false);
         showFormError("");
         els.itemName.focus();
@@ -2522,10 +3225,40 @@
         showToast("تم تصفير اليوم بنجاح", true);
       });
 
+      // Barcode Scanner Events
+      els.openScannerBtn.addEventListener("click", openScannerModal);
+      els.closeScannerBtn.addEventListener("click", closeScannerModal);
+      els.cancelScannerBtn.addEventListener("click", closeScannerModal);
+      els.retryCameraBtn.addEventListener("click", startScanner);
+
+      els.scannerModal.addEventListener("click", (e) => {
+        if (e.target === els.scannerModal) closeScannerModal();
+      });
+
+      els.manualBarcodeForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        lookupBarcode(els.manualBarcodeInput.value);
+      });
+
+      els.scannedWeight.addEventListener("input", () => {
+        applyScannedWeight(els.scannedWeight.value);
+      });
+
+      document.querySelectorAll(".weight-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const w = Number(pill.dataset.weight);
+          els.scannedWeight.value = String(w);
+          applyScannedWeight(w);
+        });
+      });
+
+      els.clearScannedBtn.addEventListener("click", clearScannedProduct);
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeGoalsModal();
           closeResetModal();
+          closeScannerModal();
         }
       });
 
