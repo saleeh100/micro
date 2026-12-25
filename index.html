@@ -7,13 +7,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("arabic_macros_theme_v1");
+        if (savedTheme === "dark" || savedTheme === "light" || savedTheme === "green") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <style>
-    :root {
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+
       --bg: #090d14;
+      --bg-glow-1: rgba(16, 185, 129, 0.08);
+      --bg-glow-2: rgba(56, 189, 248, 0.08);
       --bg-elevated: #111827;
       --card: #121a28;
       --card-hover: #172133;
       --input-bg: #0c121e;
+      --input-focus-bg: #0f1624;
+      --entry-hover-bg: #0f1726;
+      --surface-subtle: rgba(9, 13, 20, 0.55);
+      --empty-bg: rgba(9, 13, 20, 0.35);
+      --track-bg: rgba(148, 163, 184, 0.14);
+      --badge-bg: rgba(148, 163, 184, 0.14);
       --border: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(148, 163, 184, 0.28);
 
@@ -21,20 +46,68 @@
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
 
+      --primary-gradient: linear-gradient(135deg, #10b981, #059669);
+      --primary-gradient-hover: linear-gradient(135deg, #34d399, #10b981);
+      --primary-text: #03150e;
+      --primary-shadow: 0 6px 20px rgba(16, 185, 129, 0.24);
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --primary-color: #34d399;
+      --brand-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.2));
+      --brand-border: rgba(16, 185, 129, 0.35);
+      --brand-color: #34d399;
+      --focus-ring: #38bdf8;
+      --done-color: #34d399;
+      --link-color: #fbbf24;
+      --link-hover: #fde68a;
+
       --cal: #f59e0b;
+      --cal-text: #fbbf24;
       --cal-soft: rgba(245, 158, 11, 0.14);
+      --cal-card-glow: rgba(245, 158, 11, 0.1);
+      --cal-bar: linear-gradient(90deg, #f59e0b, #fb923c);
+      --ring-color: #f59e0b;
+
       --protein: #10b981;
+      --protein-text: #34d399;
       --protein-soft: rgba(16, 185, 129, 0.14);
+      --protein-bar: linear-gradient(90deg, #059669, #34d399);
+
       --carbs: #38bdf8;
+      --carbs-text: #7dd3fc;
       --carbs-soft: rgba(56, 189, 248, 0.14);
+      --carbs-bar: linear-gradient(90deg, #0284c7, #38bdf8);
+
       --fat: #f472b6;
+      --fat-text: #f9a8d4;
       --fat-soft: rgba(244, 114, 182, 0.14);
+      --fat-bar: linear-gradient(90deg, #db2777, #f472b6);
+
       --water: #06b6d4;
+      --water-text: #67e8f9;
       --water-soft: rgba(6, 182, 212, 0.14);
+      --water-bar: linear-gradient(90deg, #0891b2, #22d3ee);
+
+      --mode-active-bg: var(--cal-soft);
+      --mode-active-color: var(--cal-text);
 
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --danger-border-hover: rgba(239, 68, 68, 0.6);
+      --danger-text: #fca5a5;
+      --error-text: #fecaca;
       --over: #fb7185;
+
+      --icon-quick: #34d399;
+      --icon-add: #38bdf8;
+      --icon-list: #f59e0b;
+
+      --modal-backdrop: rgba(3, 6, 12, 0.72);
+      --modal-bg: #131b2b;
+      --modal-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --toast-bg: #1e293b;
+      --toast-dot: #34d399;
+      --toast-warn-dot: #fbbf24;
 
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -43,26 +116,201 @@
       --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
     }
 
+    [data-theme="light"] {
+      color-scheme: light;
+
+      --bg: #f3f6fa;
+      --bg-glow-1: rgba(16, 185, 129, 0.07);
+      --bg-glow-2: rgba(56, 189, 248, 0.08);
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --input-bg: #f8fafc;
+      --input-focus-bg: #ffffff;
+      --entry-hover-bg: #f1f5f9;
+      --surface-subtle: #f1f5f9;
+      --empty-bg: #f8fafc;
+      --track-bg: rgba(15, 23, 42, 0.09);
+      --badge-bg: rgba(15, 23, 42, 0.07);
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary-gradient: linear-gradient(135deg, #10b981, #059669);
+      --primary-gradient-hover: linear-gradient(135deg, #059669, #047857);
+      --primary-text: #ffffff;
+      --primary-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+      --primary-soft: rgba(16, 185, 129, 0.12);
+      --primary-color: #047857;
+      --brand-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+      --brand-border: rgba(5, 150, 105, 0.3);
+      --brand-color: #059669;
+      --focus-ring: #0284c7;
+      --done-color: #047857;
+      --link-color: #b45309;
+      --link-hover: #92400e;
+
+      --cal: #d97706;
+      --cal-text: #b45309;
+      --cal-soft: rgba(245, 158, 11, 0.14);
+      --cal-card-glow: rgba(245, 158, 11, 0.09);
+      --cal-bar: linear-gradient(90deg, #f59e0b, #ea580c);
+      --ring-color: #d97706;
+
+      --protein: #059669;
+      --protein-text: #047857;
+      --protein-soft: rgba(16, 185, 129, 0.13);
+      --protein-bar: linear-gradient(90deg, #059669, #10b981);
+
+      --carbs: #0284c7;
+      --carbs-text: #0369a1;
+      --carbs-soft: rgba(14, 165, 233, 0.12);
+      --carbs-bar: linear-gradient(90deg, #0284c7, #38bdf8);
+
+      --fat: #db2777;
+      --fat-text: #be185d;
+      --fat-soft: rgba(236, 72, 153, 0.11);
+      --fat-bar: linear-gradient(90deg, #db2777, #f472b6);
+
+      --water: #0891b2;
+      --water-text: #0e7490;
+      --water-soft: rgba(6, 182, 212, 0.12);
+      --water-bar: linear-gradient(90deg, #0891b2, #22d3ee);
+
+      --mode-active-bg: var(--cal-soft);
+      --mode-active-color: var(--cal-text);
+
+      --danger: #dc2626;
+      --danger-soft: rgba(239, 68, 68, 0.1);
+      --danger-border: rgba(220, 38, 38, 0.35);
+      --danger-border-hover: rgba(220, 38, 38, 0.6);
+      --danger-text: #b91c1c;
+      --error-text: #991b1b;
+      --over: #e11d48;
+
+      --icon-quick: #059669;
+      --icon-add: #0284c7;
+      --icon-list: #d97706;
+
+      --modal-backdrop: rgba(15, 23, 42, 0.45);
+      --modal-bg: #ffffff;
+      --modal-shadow: 0 24px 55px rgba(15, 23, 42, 0.2);
+      --toast-bg: #0f172a;
+      --toast-dot: #34d399;
+      --toast-warn-dot: #fbbf24;
+
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="green"] {
+      color-scheme: light;
+
+      --bg: #e7f2eb;
+      --bg-glow-1: rgba(34, 139, 92, 0.12);
+      --bg-glow-2: rgba(74, 168, 124, 0.1);
+      --bg-elevated: #f4faf6;
+      --card: #f7fbf8;
+      --card-hover: #edf7f0;
+      --input-bg: #ebf4ee;
+      --input-focus-bg: #ffffff;
+      --entry-hover-bg: #e8f3ec;
+      --surface-subtle: #e7f2eb;
+      --empty-bg: #eef6f0;
+      --track-bg: rgba(27, 94, 62, 0.12);
+      --badge-bg: rgba(27, 94, 62, 0.1);
+      --border: rgba(27, 94, 62, 0.15);
+      --border-strong: rgba(27, 94, 62, 0.3);
+
+      --text: #102a1d;
+      --text-secondary: #355946;
+      --text-muted: #50715f;
+
+      --primary-gradient: linear-gradient(135deg, #1f7a53, #176242);
+      --primary-gradient-hover: linear-gradient(135deg, #258f62, #1b724d);
+      --primary-text: #f6fdf9;
+      --primary-shadow: 0 6px 18px rgba(31, 122, 83, 0.24);
+      --primary-soft: rgba(31, 122, 83, 0.13);
+      --primary-color: #1a6946;
+      --brand-bg: linear-gradient(135deg, rgba(31, 122, 83, 0.2), rgba(79, 174, 128, 0.2));
+      --brand-border: rgba(31, 122, 83, 0.36);
+      --brand-color: #1b6d49;
+      --focus-ring: #1f7a53;
+      --done-color: #166534;
+      --link-color: #1b6d49;
+      --link-hover: #134d33;
+
+      --cal: #1f7a53;
+      --cal-text: #155c3d;
+      --cal-soft: rgba(31, 122, 83, 0.13);
+      --cal-card-glow: rgba(31, 122, 83, 0.09);
+      --cal-bar: linear-gradient(90deg, #1b6b49, #2f9a6b);
+      --ring-color: #1f7a53;
+
+      --protein: #166534;
+      --protein-text: #14532d;
+      --protein-soft: rgba(22, 101, 52, 0.12);
+      --protein-bar: linear-gradient(90deg, #166534, #28a767);
+
+      --carbs: #2b8a6d;
+      --carbs-text: #1d644f;
+      --carbs-soft: rgba(43, 138, 109, 0.13);
+      --carbs-bar: linear-gradient(90deg, #257c61, #49b390);
+
+      --fat: #4b8362;
+      --fat-text: #356047;
+      --fat-soft: rgba(75, 131, 98, 0.13);
+      --fat-bar: linear-gradient(90deg, #427557, #6da884);
+
+      --water: #1f7f78;
+      --water-text: #155d58;
+      --water-soft: rgba(31, 127, 120, 0.12);
+      --water-bar: linear-gradient(90deg, #1b736c, #3aa89f);
+
+      --mode-active-bg: rgba(31, 122, 83, 0.16);
+      --mode-active-color: #14532d;
+
+      --danger: #c24141;
+      --danger-soft: rgba(194, 65, 65, 0.11);
+      --danger-border: rgba(194, 65, 65, 0.35);
+      --danger-border-hover: rgba(194, 65, 65, 0.58);
+      --danger-text: #9e2d2d;
+      --error-text: #8b2424;
+      --over: #c24141;
+
+      --icon-quick: #1f7a53;
+      --icon-add: #2b8a6d;
+      --icon-list: #166534;
+
+      --modal-backdrop: rgba(16, 42, 29, 0.42);
+      --modal-bg: #f6fbf7;
+      --modal-shadow: 0 24px 55px rgba(16, 42, 29, 0.18);
+      --toast-bg: #143625;
+      --toast-dot: #6ee7b7;
+      --toast-warn-dot: #fcd34d;
+
+      --shadow: 0 10px 26px rgba(16, 42, 29, 0.08);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
-      color-scheme: dark;
-    }
-
     body {
       font-family: var(--font);
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 60% 45% at 85% 0%, rgba(16, 185, 129, 0.08), transparent 65%),
-        radial-gradient(ellipse 55% 40% at 10% 10%, rgba(56, 189, 248, 0.08), transparent 60%);
+        radial-gradient(ellipse 60% 45% at 85% 0%, var(--bg-glow-1), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 10% 10%, var(--bg-glow-2), transparent 60%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .tabular {
@@ -100,9 +348,9 @@
       border-radius: 14px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.2));
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      color: var(--brand-color);
       flex-shrink: 0;
     }
 
@@ -142,7 +390,7 @@
 
     button:focus-visible,
     input:focus-visible {
-      outline: 2px solid var(--carbs);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
@@ -160,13 +408,24 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #03150e;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.24);
+      background: var(--primary-gradient);
+      color: var(--primary-text);
+      box-shadow: var(--primary-shadow);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #34d399, #10b981);
+      background: var(--primary-gradient-hover);
+    }
+
+    .btn-theme {
+      background: var(--primary-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--primary-color);
+    }
+
+    .btn-theme:hover {
+      background: var(--card-hover);
+      border-color: var(--primary-color);
     }
 
     .btn-secondary {
@@ -182,22 +441,22 @@
 
     .btn-danger-outline {
       background: transparent;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
     }
 
     .btn-danger-outline:hover {
       background: var(--danger-soft);
-      border-color: rgba(239, 68, 68, 0.6);
+      border-color: var(--danger-border-hover);
     }
 
     .btn-danger {
-      background: #dc2626;
+      background: var(--danger);
       color: #fff;
     }
 
     .btn-danger:hover {
-      background: #ef4444;
+      filter: brightness(1.08);
     }
 
     /* Card base */
@@ -233,9 +492,21 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      background: rgba(148, 163, 184, 0.14);
+      background: var(--badge-bg);
       color: var(--text-secondary);
     }
+
+    .badge-cal { background: var(--cal-soft); color: var(--cal-text); }
+    .pct-protein { background: var(--protein-soft); color: var(--protein-text); }
+    .pct-carbs { background: var(--carbs-soft); color: var(--carbs-text); }
+    .pct-fat { background: var(--fat-soft); color: var(--fat-text); }
+    .pct-water { background: var(--water-soft); color: var(--water-text); }
+
+    .bar-cal { background: var(--cal-bar); }
+    .bar-protein { background: var(--protein-bar); }
+    .bar-carbs { background: var(--carbs-bar); }
+    .bar-fat { background: var(--fat-bar); }
+    .bar-water { background: var(--water-bar); }
 
     /* Dashboard Summary */
     .dashboard {
@@ -258,7 +529,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.1), transparent 55%);
+      background: radial-gradient(circle at 20% 0%, var(--cal-card-glow), transparent 55%);
       pointer-events: none;
     }
 
@@ -277,13 +548,13 @@
 
     .ring-track {
       fill: none;
-      stroke: rgba(148, 163, 184, 0.14);
+      stroke: var(--track-bg);
       stroke-width: 13;
     }
 
     .ring-progress {
       fill: none;
-      stroke: var(--cal);
+      stroke: var(--ring-color);
       stroke-width: 13;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
@@ -322,7 +593,7 @@
     }
 
     .cal-stat {
-      background: rgba(9, 13, 20, 0.55);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
@@ -421,7 +692,7 @@
       width: 100%;
       height: 10px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
+      background: var(--track-bg);
       overflow: hidden;
     }
 
@@ -451,7 +722,7 @@
     }
 
     .metric-remaining.done {
-      color: #34d399;
+      color: var(--done-color);
     }
 
     .metric-remaining.over {
@@ -479,7 +750,7 @@
       height: 8px;
       border-radius: 999px;
       overflow: hidden;
-      background: rgba(148, 163, 184, 0.14);
+      background: var(--track-bg);
       gap: 2px;
     }
 
@@ -570,8 +841,8 @@
       border-radius: 8px;
       display: grid;
       place-items: center;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
+      background: var(--primary-soft);
+      color: var(--primary-color);
       font-size: 1rem;
       font-weight: 700;
       flex-shrink: 0;
@@ -666,8 +937,8 @@
 
     input:focus {
       outline: none;
-      border-color: var(--carbs);
-      background: #0f1624;
+      border-color: var(--focus-ring);
+      background: var(--input-focus-bg);
     }
 
     .input-unit {
@@ -712,8 +983,8 @@
     }
 
     .mode-btn.active {
-      background: var(--cal-soft);
-      color: #fbbf24;
+      background: var(--mode-active-bg);
+      color: var(--mode-active-color);
     }
 
     .cal-formula-hint {
@@ -726,8 +997,8 @@
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fecaca;
+      border: 1px solid var(--danger-border);
+      color: var(--error-text);
       font-size: 0.85rem;
     }
 
@@ -769,7 +1040,7 @@
 
     .entry-item:hover {
       border-color: var(--border-strong);
-      background: #0f1726;
+      background: var(--entry-hover-bg);
     }
 
     @keyframes fadeSlideIn {
@@ -813,7 +1084,7 @@
       padding: 1px 7px;
       border-radius: 999px;
       background: var(--cal-soft);
-      color: #fbbf24;
+      color: var(--cal-text);
     }
 
     .entry-chips {
@@ -830,11 +1101,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .chip-cal { background: var(--cal-soft); color: #fbbf24; }
-    .chip-p { background: var(--protein-soft); color: #34d399; }
-    .chip-c { background: var(--carbs-soft); color: #7dd3fc; }
-    .chip-f { background: var(--fat-soft); color: #f9a8d4; }
-    .chip-w { background: var(--water-soft); color: #67e8f9; }
+    .chip-cal { background: var(--cal-soft); color: var(--cal-text); }
+    .chip-p { background: var(--protein-soft); color: var(--protein-text); }
+    .chip-c { background: var(--carbs-soft); color: var(--carbs-text); }
+    .chip-f { background: var(--fat-soft); color: var(--fat-text); }
+    .chip-w { background: var(--water-soft); color: var(--water-text); }
 
     .delete-btn {
       width: 38px;
@@ -848,9 +1119,9 @@
     }
 
     .delete-btn:hover {
-      color: #fca5a5;
+      color: var(--danger-text);
       background: var(--danger-soft);
-      border-color: rgba(239, 68, 68, 0.35);
+      border-color: var(--danger-border);
     }
 
     .empty-state {
@@ -859,7 +1130,7 @@
       color: var(--text-secondary);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
-      background: rgba(9, 13, 20, 0.35);
+      background: var(--empty-bg);
     }
 
     .empty-icon {
@@ -869,7 +1140,7 @@
       border-radius: 16px;
       display: grid;
       place-items: center;
-      background: rgba(148, 163, 184, 0.08);
+      background: var(--badge-bg);
       color: var(--text-muted);
     }
 
@@ -889,7 +1160,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 12, 0.72);
+      background: var(--modal-backdrop);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -911,11 +1182,11 @@
     .modal {
       width: 100%;
       max-width: 480px;
-      background: #131b2b;
+      background: var(--modal-bg);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--modal-shadow);
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -945,7 +1216,7 @@
 
     .icon-close:hover {
       color: var(--text);
-      background: rgba(148, 163, 184, 0.12);
+      background: var(--badge-bg);
     }
 
     .goal-presets {
@@ -984,13 +1255,13 @@
     .link-btn {
       font-size: 0.78rem;
       font-weight: 600;
-      color: #fbbf24;
+      color: var(--link-color);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     .link-btn:hover {
-      color: #fde68a;
+      color: var(--link-hover);
     }
 
     /* Toast */
@@ -1007,14 +1278,14 @@
     }
 
     .toast {
-      background: #1e293b;
-      color: var(--text);
+      background: var(--toast-bg);
+      color: #f8fafc;
       border: 1px solid var(--border-strong);
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -1036,11 +1307,11 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #34d399;
+      background: var(--toast-dot);
     }
 
     .toast.warn .toast-dot {
-      background: #fbbf24;
+      background: var(--toast-warn-dot);
     }
 
     /* Footer */
@@ -1115,6 +1386,11 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-theme" id="themeToggleBtn" aria-label="تبديل الثيم" title="تبديل الثيم">
+          <span id="themeToggleIcon" aria-hidden="true"></span>
+          <span id="themeToggleLabel">الثيم: داكن</span>
+        </button>
+
         <button type="button" class="btn btn-secondary" id="openGoalsBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3" />
@@ -1142,7 +1418,7 @@
             <span class="metric-dot" style="background: var(--cal);"></span>
             السعرات اليومية
           </div>
-          <span class="badge tabular" id="calPctBadge" style="background: var(--cal-soft); color: #fbbf24;">0%</span>
+          <span class="badge badge-cal tabular" id="calPctBadge">0%</span>
         </div>
 
         <div class="ring-wrap">
@@ -1158,7 +1434,7 @@
 
         <div>
           <div class="progress-track" style="margin-bottom: 12px;">
-            <div class="progress-fill" id="calBar" style="background: linear-gradient(90deg, #f59e0b, #fb923c);"></div>
+            <div class="progress-fill bar-cal" id="calBar"></div>
           </div>
           <div class="cal-stats">
             <div class="cal-stat">
@@ -1183,14 +1459,14 @@
                 <span class="metric-dot" style="background: var(--protein);"></span>
                 البروتين
               </div>
-              <span class="metric-pct tabular" id="proteinPct" style="background: var(--protein-soft); color: #34d399;">0%</span>
+              <span class="metric-pct pct-protein tabular" id="proteinPct">0%</span>
             </div>
             <div class="metric-numbers tabular">
               <span class="metric-current" id="proteinCurrent">0</span>
               <span class="metric-goal" id="proteinGoal">/ 160 جم</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="proteinBar" style="background: linear-gradient(90deg, #059669, #34d399);"></div>
+              <div class="progress-fill bar-protein" id="proteinBar"></div>
             </div>
             <div class="metric-footer">
               <span class="metric-remaining tabular" id="proteinRemaining">المتبقي: 160 جم</span>
@@ -1205,14 +1481,14 @@
                 <span class="metric-dot" style="background: var(--carbs);"></span>
                 الكارب
               </div>
-              <span class="metric-pct tabular" id="carbsPct" style="background: var(--carbs-soft); color: #7dd3fc;">0%</span>
+              <span class="metric-pct pct-carbs tabular" id="carbsPct">0%</span>
             </div>
             <div class="metric-numbers tabular">
               <span class="metric-current" id="carbsCurrent">0</span>
               <span class="metric-goal" id="carbsGoal">/ 220 جم</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="carbsBar" style="background: linear-gradient(90deg, #0284c7, #38bdf8);"></div>
+              <div class="progress-fill bar-carbs" id="carbsBar"></div>
             </div>
             <div class="metric-footer">
               <span class="metric-remaining tabular" id="carbsRemaining">المتبقي: 220 جم</span>
@@ -1227,14 +1503,14 @@
                 <span class="metric-dot" style="background: var(--fat);"></span>
                 الدهون
               </div>
-              <span class="metric-pct tabular" id="fatPct" style="background: var(--fat-soft); color: #f9a8d4;">0%</span>
+              <span class="metric-pct pct-fat tabular" id="fatPct">0%</span>
             </div>
             <div class="metric-numbers tabular">
               <span class="metric-current" id="fatCurrent">0</span>
               <span class="metric-goal" id="fatGoal">/ 75 جم</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="fatBar" style="background: linear-gradient(90deg, #db2777, #f472b6);"></div>
+              <div class="progress-fill bar-fat" id="fatBar"></div>
             </div>
             <div class="metric-footer">
               <span class="metric-remaining tabular" id="fatRemaining">المتبقي: 75 جم</span>
@@ -1249,14 +1525,14 @@
                 <span class="metric-dot" style="background: var(--water);"></span>
                 الماء
               </div>
-              <span class="metric-pct tabular" id="waterPct" style="background: var(--water-soft); color: #67e8f9;">0%</span>
+              <span class="metric-pct pct-water tabular" id="waterPct">0%</span>
             </div>
             <div class="metric-numbers tabular">
               <span class="metric-current" id="waterCurrent">0</span>
               <span class="metric-goal" id="waterGoal">/ 3,000 مل</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="waterBar" style="background: linear-gradient(90deg, #0891b2, #22d3ee);"></div>
+              <div class="progress-fill bar-water" id="waterBar"></div>
             </div>
             <div class="metric-footer">
               <span class="metric-remaining tabular" id="waterRemaining">المتبقي: 3,000 مل</span>
@@ -1292,7 +1568,7 @@
         <section class="card" aria-label="إضافة سريعة">
           <div class="card-header">
             <h2 class="card-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--icon-quick)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
               </svg>
               إضافة سريعة للوجبات الشائعة
@@ -1306,7 +1582,7 @@
         <section class="card" aria-label="نموذج إضافة وجبة أو مشروب">
           <div class="card-header">
             <h2 class="card-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--icon-add)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
@@ -1404,7 +1680,7 @@
       <section class="card" aria-label="قائمة الوجبات المضافة">
         <div class="card-header">
           <h2 class="card-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--icon-list)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M8 6h13" />
               <path d="M8 12h13" />
               <path d="M8 18h13" />
@@ -1531,6 +1807,25 @@
       "use strict";
 
       const STORAGE_KEY = "arabic_macros_mvp_v1";
+      const THEME_STORAGE_KEY = "arabic_macros_theme_v1";
+      const THEMES = ["dark", "light", "green"];
+      const THEME_META = {
+        dark: {
+          label: "الثيم: داكن",
+          toast: "تم تفعيل الوضع الداكن",
+          icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        },
+        light: {
+          label: "الثيم: فاتح",
+          toast: "تم تفعيل الوضع الفاتح",
+          icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+        },
+        green: {
+          label: "الثيم: أخضر",
+          toast: "تم تفعيل الثيم الأخضر",
+          icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+        }
+      };
 
       const DEFAULT_GOALS = {
         calories: 2200,
@@ -1564,6 +1859,9 @@
       // DOM References
       const els = {
         todayDate: document.getElementById("todayDate"),
+        themeToggleBtn: document.getElementById("themeToggleBtn"),
+        themeToggleIcon: document.getElementById("themeToggleIcon"),
+        themeToggleLabel: document.getElementById("themeToggleLabel"),
         calPctBadge: document.getElementById("calPctBadge"),
         calRing: document.getElementById("calRing"),
         calRemainingBig: document.getElementById("calRemainingBig"),
@@ -1669,6 +1967,31 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function loadTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_STORAGE_KEY);
+          return THEMES.includes(saved) ? saved : "dark";
+        } catch {
+          return "dark";
+        }
+      }
+
+      function applyTheme(theme, notify = false) {
+        const nextTheme = THEMES.includes(theme) ? theme : "dark";
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        const meta = THEME_META[nextTheme];
+        els.themeToggleIcon.innerHTML = meta.icon;
+        els.themeToggleLabel.textContent = meta.label;
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch {
+          // Ignore storage quota or private mode restrictions gracefully
+        }
+        if (notify) {
+          showToast(meta.toast);
+        }
       }
 
       function loadState() {
@@ -1839,7 +2162,7 @@
 
         els.calRing.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
         els.calRing.style.strokeDashoffset = `${offset}`;
-        els.calRing.style.stroke = calDiff < 0 ? "var(--over)" : "var(--cal)";
+        els.calRing.style.stroke = calDiff < 0 ? "var(--over)" : "var(--ring-color)";
         els.calRing.style.opacity = calRatio > 0 ? "1" : "0";
 
         els.calPctBadge.textContent = `${calPct}%`;
@@ -2132,6 +2455,13 @@
         deleteEntry(btn.dataset.deleteId);
       });
 
+      // Theme Toggle Event
+      els.themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        const nextIndex = (THEMES.indexOf(current) + 1) % THEMES.length;
+        applyTheme(THEMES[nextIndex], true);
+      });
+
       // Goals Modal Events
       els.openGoalsBtn.addEventListener("click", openGoalsModal);
       els.closeGoalsBtn.addEventListener("click", closeGoalsModal);
@@ -2200,6 +2530,7 @@
       });
 
       // Initialize App
+      applyTheme(loadTheme(), false);
       els.calRing.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
       renderDate();
       renderPresets();
