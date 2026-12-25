@@ -482,6 +482,185 @@
       color: var(--text-secondary);
     }
 
+    /* Centered Welcome Banner */
+    .hero-greeting-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-greeting-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-greeting-text {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .hero-greeting-text .accent-name {
+      color: var(--primary-color);
+    }
+
+    .hero-edit-name-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--primary-color);
+    }
+
+    .hero-edit-name-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--primary-color);
+    }
+
+    /* Daily History Section */
+    .history-section {
+      margin-top: 20px;
+    }
+
+    .history-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .history-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .history-card:hover {
+      border-color: var(--border-strong);
+      background: var(--entry-hover-bg);
+    }
+
+    .history-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-date-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .history-date-iso {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .history-goal-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .history-goal-badge.met {
+      background: var(--primary-soft);
+      color: var(--done-color);
+    }
+
+    .history-goal-badge.over {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .history-goal-badge.progress {
+      background: var(--cal-soft);
+      color: var(--cal-text);
+    }
+
+    .history-card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .history-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .history-card-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-mini-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-secondary);
+    }
+
+    .history-mini-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .history-mini-btn.danger:hover {
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -1743,13 +1922,6 @@
         </div>
         <div>
           <h1>متابع الماكروز اليومي</h1>
-          <div class="greeting-row">
-            <span class="user-greeting" id="userGreeting">أهلاً بك!</span>
-            <button type="button" class="streak-badge tabular" id="streakBadge" title="اضغط لعرض تفاصيل الستريك">
-              <span aria-hidden="true">🔥</span>
-              <span id="streakBadgeText">0 يوم</span>
-            </button>
-          </div>
           <div class="brand-subtitle" id="todayDate">جاري التحميل...</div>
         </div>
       </div>
@@ -1785,6 +1957,26 @@
         </button>
       </div>
     </header>
+
+    <!-- Centered User Welcome Banner -->
+    <section class="hero-greeting-banner" aria-label="رسالة الترحيب">
+      <div class="hero-greeting-row">
+        <div class="hero-greeting-text" id="userGreeting">أهلاً بك!</div>
+        <button type="button" class="hero-edit-name-btn" id="editNameBannerBtn" aria-label="تعديل الاسم">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          تعديل الاسم
+        </button>
+      </div>
+      <div class="greeting-row" style="justify-content: center; margin-top: 0;">
+        <button type="button" class="streak-badge tabular" id="streakBadge" title="اضغط لعرض تفاصيل الستريك">
+          <span aria-hidden="true">🔥</span>
+          <span id="streakBadgeText">0 يوم</span>
+        </button>
+      </div>
+    </section>
 
     <!-- Progress Dashboard -->
     <section class="dashboard" aria-label="ملخص التقدم اليومي">
@@ -2141,6 +2333,29 @@
       </section>
     </main>
 
+    <!-- Daily History Section -->
+    <section class="card history-section" aria-label="سجل الأيام السابقة">
+      <div class="card-header" style="flex-wrap: wrap;">
+        <h2 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          سجل الأيام السابقة
+        </h2>
+        <div class="history-actions">
+          <span class="badge tabular" id="historyCount">0 يوم</span>
+          <button type="button" class="btn btn-scan" id="openHistoryModalBtn">
+            + إضافة / تعديل يوم سابق
+          </button>
+        </div>
+      </div>
+
+      <div class="history-grid" id="historyGrid"></div>
+    </section>
+
     <footer class="app-footer">
       يتم حفظ بياناتك تلقائياً داخل متصفحك (LocalStorage) ولا تُرسل لأي خادم.
     </footer>
@@ -2337,6 +2552,77 @@
     </div>
   </div>
 
+  <!-- History Add/Edit Modal -->
+  <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="historyModalTitle">إضافة / تعديل يوم سابق</h3>
+        <button type="button" class="icon-close" id="closeHistoryBtn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="historyForm" novalidate>
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="historyDateInput">التاريخ</label>
+            <input type="date" id="historyDateInput" required />
+          </div>
+
+          <div class="field field-full">
+            <label for="historyCaloriesInput"><span class="label-dot" style="--dot-color: var(--cal);">إجمالي السعرات</span></label>
+            <div class="input-wrap">
+              <input type="number" id="historyCaloriesInput" min="0" step="1" placeholder="0" inputmode="numeric" />
+              <span class="input-unit">سعرة</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="historyProteinInput"><span class="label-dot" style="--dot-color: var(--protein);">البروتين</span></label>
+            <div class="input-wrap">
+              <input type="number" id="historyProteinInput" min="0" step="0.5" placeholder="0" inputmode="decimal" />
+              <span class="input-unit">جم</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="historyCarbsInput"><span class="label-dot" style="--dot-color: var(--carbs);">الكارب</span></label>
+            <div class="input-wrap">
+              <input type="number" id="historyCarbsInput" min="0" step="0.5" placeholder="0" inputmode="decimal" />
+              <span class="input-unit">جم</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="historyFatInput"><span class="label-dot" style="--dot-color: var(--fat);">الدهون</span></label>
+            <div class="input-wrap">
+              <input type="number" id="historyFatInput" min="0" step="0.5" placeholder="0" inputmode="decimal" />
+              <span class="input-unit">جم</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="historySleepInput">ساعات النوم</label>
+            <div class="input-wrap">
+              <input type="number" id="historySleepInput" min="0" max="24" step="0.5" placeholder="7.5" inputmode="decimal" />
+              <span class="input-unit">ساعة</span>
+            </div>
+          </div>
+
+          <div class="field-full form-error" id="historyFormError" role="alert"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelHistoryBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ اليوم</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -2348,6 +2634,7 @@
       const THEME_STORAGE_KEY = "arabic_macros_theme_v1";
       const PROFILE_STORAGE_KEY = "arabic_macros_profile_v1";
       const STREAK_STORAGE_KEY = "arabic_macros_streak_v1";
+      const HISTORY_STORAGE_KEY = "arabic_macros_history_v1";
       const THEMES = ["dark", "light", "green"];
       const THEME_META = {
         dark: {
@@ -2403,12 +2690,14 @@
       let scanLookupActive = false;
       let state = loadState();
       let profile = loadProfile();
+      let historyLog = loadHistory();
       let streak = normalizeStreak(loadStreak());
 
       // DOM References
       const els = {
         todayDate: document.getElementById("todayDate"),
         userGreeting: document.getElementById("userGreeting"),
+        editNameBannerBtn: document.getElementById("editNameBannerBtn"),
         streakBadge: document.getElementById("streakBadge"),
         streakBadgeText: document.getElementById("streakBadgeText"),
         openProfileBtn: document.getElementById("openProfileBtn"),
@@ -2426,6 +2715,20 @@
         modalCurrentStreak: document.getElementById("modalCurrentStreak"),
         modalBestStreak: document.getElementById("modalBestStreak"),
         modalLastActive: document.getElementById("modalLastActive"),
+        historyCount: document.getElementById("historyCount"),
+        historyGrid: document.getElementById("historyGrid"),
+        openHistoryModalBtn: document.getElementById("openHistoryModalBtn"),
+        historyModal: document.getElementById("historyModal"),
+        closeHistoryBtn: document.getElementById("closeHistoryBtn"),
+        cancelHistoryBtn: document.getElementById("cancelHistoryBtn"),
+        historyForm: document.getElementById("historyForm"),
+        historyDateInput: document.getElementById("historyDateInput"),
+        historyCaloriesInput: document.getElementById("historyCaloriesInput"),
+        historyProteinInput: document.getElementById("historyProteinInput"),
+        historyCarbsInput: document.getElementById("historyCarbsInput"),
+        historyFatInput: document.getElementById("historyFatInput"),
+        historySleepInput: document.getElementById("historySleepInput"),
+        historyFormError: document.getElementById("historyFormError"),
         themeToggleBtn: document.getElementById("themeToggleBtn"),
         themeToggleIcon: document.getElementById("themeToggleIcon"),
         themeToggleLabel: document.getElementById("themeToggleLabel"),
@@ -2681,13 +2984,239 @@
         return `${count} يوم`;
       }
 
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return {};
+          const clean = {};
+          Object.keys(parsed).forEach((key) => {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+            const item = parsed[key];
+            if (!item || typeof item !== "object") return;
+            clean[key] = {
+              date: key,
+              calories: Math.round(num(item.calories)),
+              protein: Math.round(num(item.protein) * 10) / 10,
+              carbs: Math.round(num(item.carbs) * 10) / 10,
+              fat: Math.round(num(item.fat) * 10) / 10,
+              sleepHours: item.sleepHours !== null && item.sleepHours !== undefined && item.sleepHours !== "" && Number.isFinite(Number(item.sleepHours))
+                ? Math.min(24, Math.max(0, Number(item.sleepHours)))
+                : null
+            };
+          });
+          return clean;
+        } catch {
+          return {};
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyLog));
+        } catch {
+          // Ignore storage errors
+        }
+      }
+
+      function getPrevDateKey(dateKey) {
+        const parts = dateKey.split("-").map(Number);
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        d.setDate(d.getDate() - 1);
+        return getLocalDateKey(d);
+      }
+
+      function recalcStreakFromHistory() {
+        const activeDates = Object.keys(historyLog)
+          .filter((k) => {
+            const h = historyLog[k];
+            return h && (h.calories > 0 || h.protein > 0 || h.carbs > 0 || h.fat > 0);
+          })
+          .sort();
+
+        if (activeDates.length === 0) {
+          streak.currentStreak = 0;
+          streak.lastActiveDate = "";
+          saveStreak();
+          renderProfileAndStreak();
+          return;
+        }
+
+        // Compute best streak across all sorted active dates
+        let best = 0;
+        let run = 0;
+        let prev = "";
+        activeDates.forEach((d) => {
+          if (prev && getPrevDateKey(d) === prev) {
+            run += 1;
+          } else {
+            run = 1;
+          }
+          if (run > best) best = run;
+          prev = d;
+        });
+
+        // Compute current streak ending today or yesterday
+        const today = getLocalDateKey();
+        const yesterday = getYesterdayDateKey();
+        const activeSet = new Set(activeDates);
+        const latest = activeDates[activeDates.length - 1];
+
+        let current = 0;
+        if (activeSet.has(today) || activeSet.has(yesterday)) {
+          let cursor = activeSet.has(today) ? today : yesterday;
+          while (activeSet.has(cursor)) {
+            current += 1;
+            cursor = getPrevDateKey(cursor);
+          }
+        }
+
+        streak.currentStreak = current;
+        streak.bestStreak = Math.max(streak.bestStreak, best);
+        streak.lastActiveDate = latest;
+        saveStreak();
+        renderProfileAndStreak();
+      }
+
+      function syncTodayHistory() {
+        const today = getLocalDateKey();
+        const totals = state.entries.reduce(
+          (acc, entry) => {
+            acc.calories += entry.calories;
+            acc.protein += entry.protein;
+            acc.carbs += entry.carbs;
+            acc.fat += entry.fat;
+            return acc;
+          },
+          { calories: 0, protein: 0, carbs: 0, fat: 0 }
+        );
+
+        const hasData = state.entries.length > 0;
+        if (hasData) {
+          historyLog[today] = {
+            date: today,
+            calories: Math.round(totals.calories),
+            protein: Math.round(totals.protein * 10) / 10,
+            carbs: Math.round(totals.carbs * 10) / 10,
+            fat: Math.round(totals.fat * 10) / 10,
+            sleepHours: profile.sleepHours
+          };
+        } else if (historyLog[today]) {
+          delete historyLog[today];
+        }
+
+        saveHistory();
+        recalcStreakFromHistory();
+        renderHistory();
+      }
+
+      function formatArabicDateFromKey(dateKey) {
+        const parts = dateKey.split("-").map(Number);
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return d.toLocaleDateString("ar-SA", {
+          weekday: "short",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      function renderHistory() {
+        const keys = Object.keys(historyLog).sort((a, b) => b.localeCompare(a));
+        els.historyCount.textContent = formatDaysArabic(keys.length);
+
+        if (keys.length === 0) {
+          els.historyGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1; padding: 28px 16px;">
+              <p>لا توجد أيام مسجّلة بعد</p>
+              <small>عند تسجيل وجباتك اليوم سيُحفظ ملخص اليوم تلقائياً، أو يمكنك إضافة يوم سابق يدوياً.</small>
+            </div>
+          `;
+          return;
+        }
+
+        const calGoal = state.goals.calories || DEFAULT_GOALS.calories;
+        const today = getLocalDateKey();
+
+        els.historyGrid.innerHTML = keys.map((key) => {
+          const item = historyLog[key];
+          const ratio = calGoal > 0 ? item.calories / calGoal : 0;
+          let badgeClass = "progress";
+          let badgeText = "قيد التقدم";
+          if (ratio >= 0.9 && ratio <= 1.1) {
+            badgeClass = "met";
+            badgeText = "حقق الهدف ✓";
+          } else if (ratio > 1.1) {
+            badgeClass = "over";
+            badgeText = "تجاوز الهدف";
+          }
+
+          const titleLabel = key === today
+            ? `اليوم (${formatArabicDateFromKey(key)})`
+            : formatArabicDateFromKey(key);
+
+          const sleepText = item.sleepHours !== null
+            ? `النوم: ${fmt(item.sleepHours, 1)} ساعة`
+            : "النوم: غير محدد";
+
+          return `
+            <article class="history-card">
+              <div class="history-card-top">
+                <div>
+                  <div class="history-date-title">${escapeHtml(titleLabel)}</div>
+                  <span class="history-date-iso tabular">${escapeHtml(key)}</span>
+                </div>
+                <span class="history-goal-badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="history-card-chips">
+                <span class="chip chip-cal">${fmt(item.calories, 0)} سعرة</span>
+                <span class="chip chip-p">بروتين ${fmt(item.protein)} جم</span>
+                <span class="chip chip-c">كارب ${fmt(item.carbs)} جم</span>
+                <span class="chip chip-f">دهون ${fmt(item.fat)} جم</span>
+              </div>
+              <div class="history-card-footer">
+                <span class="tabular">${sleepText}</span>
+                <div class="history-card-btns">
+                  <button type="button" class="history-mini-btn" data-edit-history="${escapeHtml(key)}">تعديل</button>
+                  <button type="button" class="history-mini-btn danger" data-delete-history="${escapeHtml(key)}">حذف</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function openHistoryModal(dateKey = "") {
+        const targetKey = dateKey || getYesterdayDateKey();
+        const existing = historyLog[targetKey];
+        els.historyDateInput.value = targetKey;
+        els.historyCaloriesInput.value = existing ? String(existing.calories) : "";
+        els.historyProteinInput.value = existing ? String(existing.protein) : "";
+        els.historyCarbsInput.value = existing ? String(existing.carbs) : "";
+        els.historyFatInput.value = existing ? String(existing.fat) : "";
+        els.historySleepInput.value = existing && existing.sleepHours !== null
+          ? String(existing.sleepHours)
+          : (profile.sleepHours !== null ? String(profile.sleepHours) : "");
+        els.historyFormError.textContent = "";
+        els.historyFormError.classList.remove("show");
+        els.historyModal.classList.add("open");
+        els.historyDateInput.focus();
+      }
+
+      function closeHistoryModal() {
+        els.historyModal.classList.remove("open");
+      }
+
       function renderProfileAndStreak() {
         streak = normalizeStreak(streak);
 
         if (profile.name) {
-          els.userGreeting.textContent = `أهلاً، ${profile.name}`;
+          els.userGreeting.innerHTML = `أهلاً، <span class="accent-name">${escapeHtml(profile.name)}</span>`;
+          els.editNameBannerBtn.lastChild.textContent = " تعديل الاسم";
         } else {
-          els.userGreeting.textContent = "أهلاً بك!";
+          els.userGreeting.textContent = "أهلاً بك! أضف اسمك من الملف الشخصي";
+          els.editNameBannerBtn.lastChild.textContent = " أضف اسمك";
         }
 
         if (profile.sleepHours !== null) {
@@ -2800,7 +3329,7 @@
 
         state.entries.unshift(cleanEntry);
         saveState();
-        recordDailyActivity();
+        syncTodayHistory();
         renderAll();
         showToast(`تمت إضافة "${cleanEntry.name}"`);
       }
@@ -2809,6 +3338,7 @@
         const target = state.entries.find((e) => e.id === id);
         state.entries = state.entries.filter((e) => e.id !== id);
         saveState();
+        syncTodayHistory();
         renderAll();
         if (target) {
           showToast(`تم حذف "${target.name}"`, true);
@@ -3603,6 +4133,7 @@
       els.confirmResetBtn.addEventListener("click", () => {
         state.entries = [];
         saveState();
+        syncTodayHistory();
         renderAll();
         closeResetModal();
         showToast("تم تصفير اليوم بنجاح", true);
@@ -3639,6 +4170,7 @@
 
       // Profile Modal Events
       els.openProfileBtn.addEventListener("click", openProfileModal);
+      els.editNameBannerBtn.addEventListener("click", openProfileModal);
       els.streakBadge.addEventListener("click", openProfileModal);
       els.editSleepQuickBtn.addEventListener("click", openProfileModal);
       els.closeProfileBtn.addEventListener("click", closeProfileModal);
@@ -3659,9 +4191,76 @@
           profile.sleepHours = Number.isFinite(parsed) ? Math.min(24, Math.max(0, parsed)) : null;
         }
         saveProfile();
+        if (state.entries.length > 0) {
+          syncTodayHistory();
+        }
         renderProfileAndStreak();
         closeProfileModal();
         showToast("تم حفظ الملف الشخصي");
+      });
+
+      // History Modal Events
+      els.openHistoryModalBtn.addEventListener("click", () => openHistoryModal(""));
+      els.closeHistoryBtn.addEventListener("click", closeHistoryModal);
+      els.cancelHistoryBtn.addEventListener("click", closeHistoryModal);
+
+      els.historyModal.addEventListener("click", (e) => {
+        if (e.target === els.historyModal) closeHistoryModal();
+      });
+
+      els.historyForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const dateKey = els.historyDateInput.value.trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
+          els.historyFormError.textContent = "فضلاً اختر تاريخاً صحيحاً.";
+          els.historyFormError.classList.add("show");
+          els.historyDateInput.focus();
+          return;
+        }
+
+        const protein = Math.round(num(els.historyProteinInput.value) * 10) / 10;
+        const carbs = Math.round(num(els.historyCarbsInput.value) * 10) / 10;
+        const fat = Math.round(num(els.historyFatInput.value) * 10) / 10;
+        const rawCals = els.historyCaloriesInput.value.trim();
+        const calories = rawCals !== "" ? Math.round(num(rawCals)) : calcCalories(protein, carbs, fat);
+        const sleepRaw = els.historySleepInput.value.trim();
+        const sleepHours = sleepRaw !== "" && Number.isFinite(parseFloat(sleepRaw))
+          ? Math.min(24, Math.max(0, parseFloat(sleepRaw)))
+          : null;
+
+        historyLog[dateKey] = {
+          date: dateKey,
+          calories,
+          protein,
+          carbs,
+          fat,
+          sleepHours
+        };
+
+        saveHistory();
+        recalcStreakFromHistory();
+        renderHistory();
+        closeHistoryModal();
+        showToast(`تم حفظ سجل يوم ${dateKey}`);
+      });
+
+      els.historyGrid.addEventListener("click", (e) => {
+        const editBtn = e.target.closest("[data-edit-history]");
+        if (editBtn) {
+          openHistoryModal(editBtn.dataset.editHistory);
+          return;
+        }
+        const delBtn = e.target.closest("[data-delete-history]");
+        if (delBtn) {
+          const key = delBtn.dataset.deleteHistory;
+          if (historyLog[key]) {
+            delete historyLog[key];
+            saveHistory();
+            recalcStreakFromHistory();
+            renderHistory();
+            showToast(`تم حذف سجل يوم ${key}`, true);
+          }
+        }
       });
 
       document.addEventListener("keydown", (e) => {
@@ -3670,6 +4269,7 @@
           closeResetModal();
           closeScannerModal();
           closeProfileModal();
+          closeHistoryModal();
         }
       });
 
@@ -3677,7 +4277,13 @@
       applyTheme(loadTheme(), false);
       els.calRing.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
       renderDate();
+      if (state.entries.length > 0 && !historyLog[getLocalDateKey()]) {
+        syncTodayHistory();
+      } else {
+        recalcStreakFromHistory();
+      }
       renderProfileAndStreak();
+      renderHistory();
       renderPresets();
       updateFormCaloriesPreview();
       renderAll();
